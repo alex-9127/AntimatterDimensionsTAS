@@ -59,7 +59,7 @@ const function<bool(const GameState&)> AchConstants::unlockConditions[] = {
         }
         return true;
     },
-    ALWAYS_UNLOCKED,
+    [](const GameState& st) {return USE_OVER_IN_0_SECONDS || st.achievements().checkMarathon1Timer();},
     [](const GameState& st) {return st.tickspeed().perSecond() >= DC::D1E28;},
     [](const GameState& st) {return st.AD()[7].getAmount() >= DC::D1E12;},
     NOT_IMPLEMENTED_YET,

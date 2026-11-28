@@ -15,6 +15,8 @@ struct AchConstants {
     static const std::function<bool(const GameState&)> unlockConditions[];
 };
 
+const bool USE_OVER_IN_0_SECONDS = true;
+
 Decimal getADmult(const GameState& st, int tier);
 Decimal getTickspeedMultPerPurchase(const GameState& st);
 Decimal getTotalTickspeed(const GameState& st);

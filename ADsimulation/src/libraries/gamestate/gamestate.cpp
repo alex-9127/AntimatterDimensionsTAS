@@ -78,6 +78,13 @@ void GameState::tick(double diff) {
     _totalAntimatter += currencyProduction;
     _antimatterThisReset += currencyProduction;
     _maxAntimatterThisInfinity = max(_maxAntimatterThisInfinity, _antimatter);
+    if (!_achievements.isUnlocked(44)) {
+        if (_antimatter < _AD[1].productionPerSecond(_tickspeed, getAMcap())) {
+            _achievements.incrementMarathon1Timer(diff * 1000);
+        } else {
+            _achievements.resetMarathon1Timer();
+        }
+    }
     for (int ach : Achievements::afterTickAchievements) {
         this->unlockAchievement(ach, false);
     }

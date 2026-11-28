@@ -13,11 +13,12 @@ class Achievements : public ISerializable {
         inline static constexpr int COUNT = ROWS * 8;
 
         inline static const std::vector<int> afterTickAchievements = {
-            24, 31, 42, 43, 45, 46
+            24, 31, 42, 43, 44, 45, 46
         };
 
     private:
         std::array<uint8_t, ROWS> bitmasks = {};
+        uint16_t marathon1 = 0;
 
     public:
         Achievements() = default;
@@ -33,6 +34,10 @@ class Achievements : public ISerializable {
         Decimal calcBonus() const;
         static Decimal getDefault(int id);
         Decimal effectOrDefault(int id, Decimal arg=DC::D0) const;
+
+        void incrementMarathon1Timer(int ms) {marathon1 += ms;}
+        void resetMarathon1Timer() {marathon1 = 0;}
+        bool checkMarathon1Timer() const {return marathon1 >= 30000;}
 
         json to_json() const override;
         void from_json(const json& j) override;
