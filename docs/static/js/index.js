@@ -42,15 +42,15 @@ function clampSpinboxes() {
     const galaxymin = parseInt(galaxiesSpinbox.min);
 
     if (dimboostval > dimboostmax) {
-        dimboostsSpinbox.value = dimboostsSpinbox.max
+        dimboostsSpinbox.value = dimboostmax;
     } else if (dimboostval < dimboostmin) {
-        dimboostsSpinbox.value = dimboostsSpinbox.min
+        dimboostsSpinbox.value = dimboostmin;
     }
 
     if (galaxyval > galaxymax) {
-        galaxiesSpinbox.value = galaxiesSpinbox.max
+        galaxiesSpinbox.value = galaxymax;
     } else if (galaxyval < galaxymin) {
-        galaxiesSpinbox.value = galaxiesSpinbox.min
+        galaxiesSpinbox.value = galaxymin;
     }
 }
 
@@ -99,8 +99,8 @@ function handlehint(hint) {
 }
 
 async function loadInstructions() {
-    const g = parseInt(galaxiesSpinbox.value);
-    const d = parseInt(dimboostsSpinbox.value);
+    const g = parseInt(galaxiesSpinbox.value) || 0;
+    const d = parseInt(dimboostsSpinbox.value) || 0;
 
     const path = `./data/g${g}d${d}.json`;
     const instructions = await getOrCacheFetchable(path);
@@ -120,7 +120,9 @@ async function loadInstructions() {
             const cell = row.insertCell();
 
             if (j < args.length) {
-                if (j == 0 && args[j] == 0) continue;
+                if (j == 0 && args[j] == 0) {
+                    continue;
+                }
 
                 cell.textContent = `${argNames[instrName][j]}: ${args[j]}`;
             }
@@ -145,3 +147,38 @@ window.onload = function() {
     updateSpinboxes();
     loadInstructions();
 }
+
+// allow selection of table data and table row elements,
+// for better copy and paste; 
+// idea and skeleton taken from Advent of Code's source.
+window.addEventListener('click', function(e, s, r) {
+    // check if their exists a table data element
+    let d = e.target.closest('td');
+    // if there doesn't, the click isn't over a table element, and can return
+    if(!d) return;
+
+    let element;
+
+    // handle double click
+    if (e.detail === 2) element = d
+    // handle triple click
+    else if (e.detail === 3) element = d.closest('tr');
+    // handle the fabled quadruple click to select ALL the content
+    else if (e.detail === 4) element = d.closest('table');
+    // return from any other click, because their is nothing to highlight
+    else return;
+
+    // don't let the pesky default browser behavior get in the way!
+    e.preventDefault();
+    // get the currently selected and highlighted value
+    s = window.getSelection();
+    // and remove them
+    s.removeAllRanges();
+
+    // then create a range of highlighted text
+    r = document.createRange();
+    // select it
+    r.selectNodeContents(element);
+    // and add it 
+    s.addRange(r);
+});
