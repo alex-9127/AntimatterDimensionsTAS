@@ -154,7 +154,7 @@ window.onload = function() {
 window.addEventListener('click', function(e, s, r) {
     // check if their exists a table data element
     let d = e.target.closest('td');
-    // if there doesn't, the click isn't over a table element, and can return
+    // if it doesn't then the click isn't over a table element and can return
     if(!d) return;
 
     let element;
@@ -165,20 +165,20 @@ window.addEventListener('click', function(e, s, r) {
     else if (e.detail === 3) element = d.closest('tr');
     // handle the fabled quadruple click to select ALL the content
     else if (e.detail === 4) element = d.closest('table');
-    // return from any other click, because their is nothing to highlight
+    // return from any other click, because the user didn't select anything
     else return;
 
     // don't let the pesky default browser behavior get in the way!
     e.preventDefault();
     // get the currently selected and highlighted value
     s = window.getSelection();
-    // and remove them
+    // remove them
     s.removeAllRanges();
 
-    // then create a range of highlighted text
+    // create a range of highlighted text
     r = document.createRange();
     // select it
     r.selectNodeContents(element);
-    // and add it 
+    // add it 
     s.addRange(r);
 });
